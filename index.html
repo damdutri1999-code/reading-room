@@ -2243,7 +2243,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v178</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v179</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -6984,10 +6984,12 @@ function cleanHTML(){
 }
 var chT;
 var edPubT=0;
-function changed(now){
+function changed(now,nopub){
   clearTimeout(chT);
   function run(){ refresh(); L.html=cleanHTML(); saveDraft(); }
-  if(now) run(); else { setSaved(true); chT=setTimeout(function(){ run(); if(L.done&&clReady()){ clearTimeout(edPubT); edPubT=setTimeout(function(){ autoPub('Đã cập nhật bài trên kho',true); },4000); } },450); }
+  function pub(ms){ if(L.done&&clReady()){ clearTimeout(edPubT); edPubT=setTimeout(function(){ autoPub('Đã cập nhật bài trên kho',true); },ms); } }
+  /* Lưu ngay (nạp File 1/2/Task, đổi gói…) cũng phải đẩy lên kho, không chỉ khi gõ sửa */
+  if(now){ run(); if(!nopub) pub(1500); } else { setSaved(true); chT=setTimeout(function(){ run(); pub(4000); },450); }
 }
 ed.addEventListener('input',function(){ changed(); });
 ed.addEventListener('paste',function(e){
@@ -7446,7 +7448,7 @@ function clErr(e){
 }
 function sharedLessons(){ var by=authName(); return sharedIds().map(function(id){ var x0=LIB.lessons[id], x=withFo(cleanLessonOf(id===L.id?L:x0),x0,underChung); if(x) x.by=by; return x; }).filter(Boolean); }
 function privPayload(){
-  changed(true); var ls={};
+  changed(true,1); var ls={};
   LIB.order.forEach(function(i){ var x=LIB.lessons[i]; if(x&&!x.trashed) ls[i]=JSON.parse(JSON.stringify(x)); });
   var fo={}; Object.keys(LIB.folders).forEach(function(k){ if(!LIB.folders[k].system) fo[k]=LIB.folders[k]; });
   return {v:1,at:Date.now(),lessons:ls,folders:fo,order:LIB.order.filter(function(i){ return ls[i]; })};
@@ -7472,7 +7474,7 @@ function clRestore(){
     },function(e2){ if(privE) throw privE; return n; });
   });
 }
-function clPayload(){ changed(true); return {app:Object.assign({},LIB.app,{theme:exportTheme()}), lessons:[], shared:sharedLessons(), sfolders:foMap(underChung), at:Date.now()}; }
+function clPayload(){ changed(true,1); return {app:Object.assign({},LIB.app,{theme:exportTheme()}), lessons:[], shared:sharedLessons(), sfolders:foMap(underChung), at:Date.now()}; }
 function clPublish(){
   var c=cl(); if(!clReady()) return Promise.reject(new Error('Chưa nhập đủ thông tin kết nối. Cần mã kho và đăng nhập.'));
   var pd=clPayload(), pv=privPayload(), sig=JSON.stringify([c.id,Object.assign({},pd,{at:0}),Object.assign({},pv,{at:0})]);
@@ -7578,7 +7580,7 @@ function paneBackup(){
     '<section class="tw-bk-card"><h4>2 · Khôi phục</h4><p>Chọn file sao lưu (.json) đã tải trước đó.</p>'+
       '<div class="tw-bk-a"><button type="button" class="tw-btn" data-bk="pick">'+svg('upload')+'Chọn file sao lưu</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div>'+pend+'</section></div>';
 }
-function backupData(){ changed(true); LIB.lastBackup=Date.now(); saveLib(); var cp=JSON.parse(JSON.stringify(LIB)); if(cp.cloud){ cp.cloud.code=''; } return JSON.stringify({rr:'backup',v:1,at:Date.now(),lib:cp}); }
+function backupData(){ changed(true,1); LIB.lastBackup=Date.now(); saveLib(); var cp=JSON.parse(JSON.stringify(LIB)); if(cp.cloud){ cp.cloud.code=''; } return JSON.stringify({rr:'backup',v:1,at:Date.now(),lib:cp}); }
 function readBackup(f){
   var rd=new FileReader();
   rd.onload=function(){
@@ -7722,7 +7724,7 @@ function studentDoc(data){
    '})();<\/script></body></html>';
 }
 function exportLibrary(){
-  changed(true);
+  changed(true,1);
   var html=buildLibrary(), name=libFileName(), cnt=pubIds().length;
   Promise.resolve(RD.download(html,name)).then(function(res){ if(rrCtl) rrCtl.toast(res==='saved'?'Đã lưu “'+name+'” ('+cnt+' bài).':res==='declined'?'Bạn đã huỷ lưu file.':'Đã gửi lệnh tải “'+name+'” ('+cnt+' bài).'); });
 }
