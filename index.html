@@ -937,6 +937,9 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
 .rd .el{cursor:pointer;background-image:linear-gradient(var(--rd-accent),var(--rd-accent));background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:background-size .6s ease 1s,background-color .2s;border-radius:2px}
 .rd .in .el.qon,.rd:not(.anim) .el.qon{background-size:100% 2px}
 .rd .el.hot{background-color:var(--rd-accent-soft)}
+.rd .el.stg-off::after{display:none}
+.rd .el.stg-off{background-image:none;cursor:text}
+.rd .el.stg-off.hot{background-color:transparent}
 .rd .el[data-n]::after{content:attr(data-n);font:600 10px/1 var(--rd-ui);color:var(--rd-paper);background:var(--rd-accent);border-radius:999px;padding:2px 5px;margin-left:3px;vertical-align:super}
 
 .rd-card{position:relative;background:var(--rd-paper);border:1px solid var(--rd-line);border-radius:12px;padding:14px 16px 12px;margin:0 0 18px;font-family:var(--rd-ui);transition:opacity .5s ease .2s,transform .7s cubic-bezier(.2,.9,.25,1.25) .2s,box-shadow .3s,border-color .3s}
@@ -2241,7 +2244,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v174</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v175</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -3049,7 +3052,7 @@ RD.mount = function(root, lesson, init, opts){
       STG.cur=k; try{ localStorage.setItem(STK,String(k)); }catch(_){}
       R.classList.remove('stg-pick','stg-sum','nohl'); R.setAttribute('data-stage',k);
       hbar.hidden=false; hbar.querySelector('.n').textContent=dno(k); hbar.querySelector('.nm').textContent=STGN[k]; hbar.querySelector('small').textContent=STGD[k];
-      order.forEach(function(id){ var c=cards[id]; if(!c) return; var off=stageOf(elicits[id])!==k; c.el.classList.toggle('stg-off',off); if(off){ c.el.classList.remove('open'); anchors_off(id); } });
+      order.forEach(function(id){ var c=cards[id]; if(!c) return; var off=stageOf(elicits[id])!==k; c.el.classList.toggle('stg-off',off); c.anchors.forEach(function(an){ an.classList.toggle('stg-off',off); }); if(off){ c.el.classList.remove('open'); anchors_off(id); } });
       art.querySelectorAll('.rd-row').forEach(function(row){ rowSpan(row); row.classList.remove('hlon'); row.classList.remove('gston'); row.classList.remove('rolon'); var rb2=row.querySelector('.rd-rolb'); if(rb2){ rb2.setAttribute('aria-pressed','false'); rb2.textContent='Xem vai trò của đoạn'; } var gb=row.querySelector('.rd-gstb'); if(gb){ gb.setAttribute('aria-pressed','false'); gb.textContent='Xem ý chính'; } [].forEach.call(row.querySelectorAll('.rd-hlp'),function(y){ y.setAttribute('aria-pressed','false'); }); var v=row.querySelector('.rd-voc'); if(v) v.hidden=true; var vb=row.querySelector('.rd-vocb'); if(vb) vb.setAttribute('aria-expanded','false'); });
       var rb=$('.rd-mode-read'); if(k!==3&&rb&&R.classList.contains('qopen')) rb.click();
       cohClose(); drawCoh(true);
