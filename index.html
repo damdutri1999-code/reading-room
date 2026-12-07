@@ -941,6 +941,7 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
 
 .rd-card{position:relative;background:var(--rd-paper);border:1px solid var(--rd-line);border-radius:12px;padding:14px 16px 12px;margin:0 0 18px;font-family:var(--rd-ui);transition:opacity .5s ease .2s,transform .7s cubic-bezier(.2,.9,.25,1.25) .2s,box-shadow .3s,border-color .3s}
 .rd.anim .rd-card:not(.in){opacity:.2;transform:translateX(22px) scale(.96)}
+.rd-text .rd-card:not(.rd-ccard){zoom:calc((var(--z,1) + .25) / var(--z,1))}
 .rd-card.hot{border-color:var(--rd-accent);box-shadow:0 10px 28px -14px color-mix(in srgb,var(--rd-accent) 70%,transparent)}
 .rd-card-tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rd-accent);display:flex;align-items:center;gap:7px}
 .rd-card-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rd-accent)}
@@ -2240,7 +2241,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v173</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v174</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
