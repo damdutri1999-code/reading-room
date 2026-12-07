@@ -2240,7 +2240,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v170</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v171</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -3256,7 +3256,7 @@ RD.mount = function(root, lesson, init, opts){
     on(ch,'click',function(){ var off=ch.getAttribute('aria-pressed')==='true'; ch.setAttribute('aria-pressed',String(!off)); R.classList.toggle('off-'+ch.getAttribute('data-c'),off); });
   });
   // Zoom: scales text, take-note boxes, elicit cards and comments together
-  var ZS=[0.5,0.75,0.9,1,1.1,1.25,1.5,1.75,2,2.5,3], zi=3;
+  var ZS=[0.5,0.75,0.9,1,1.1,1.25,1.5,1.75,2,2.5,3], zi=1;
   try{ var zs=parseFloat(localStorage.getItem('rd:zoom:v2')); if(zs>0){ var bd=9; ZS.forEach(function(v,k){ var d=Math.abs(v-zs); if(d<bd){ bd=d; zi=k; } }); } }catch(e){}
   var zbtn=$('.rd-zv'), zmenu=$('.rd-zmenu');
   zmenu.innerHTML=ZS.map(function(v,k){ return '<button type="button" role="option" data-k="'+k+'"><span>'+Math.round(v*100)+'%</span>'+(v===1?'<small>Mặc định</small>':'')+'</button>'; }).join('');
