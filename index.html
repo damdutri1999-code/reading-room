@@ -1374,11 +1374,11 @@ html.rd-ex-open .rd-tts{left:0;right:424px;transform:none;margin:0 auto;width:mi
 .rd:not(.stg-pick) .rd-stgp{display:none}
 .rd.stg-sum .rd-stgp{display:none}
 .rd:not(.stg-sum) .rd-sum{display:none}
-.rd-sum{max-width:760px;margin:0 0 8px;animation:rdSumIn .45s ease both}
+.rd-sum{max-width:1180px;margin:0 0 8px;animation:rdSumIn .45s ease both}
 @keyframes rdSumIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .rd-sum-h{margin:0 0 6px;font:700 22px/1.25 var(--rd-ui)}
 .rd-sum-p{margin:0 0 16px;color:var(--rd-muted);font:400 14.5px/1.55 var(--rd-ui);max-width:62ch}
-.rd-sum-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rd-sum-l{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:stretch}.rd-sum-l>li{display:flex}.rd-sum-l>li>label{flex:1}
 .rd-sum-i{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--rd-line);border-radius:12px;background:var(--rd-paper);cursor:pointer;transition:background-color .25s,border-color .25s}
 .rd-sum-i input{position:absolute;opacity:0;pointer-events:none}
 .rd-sum-bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--rd-line);display:grid;place-items:center;margin-top:2px;transition:.2s;color:transparent}
@@ -2243,7 +2243,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v179</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v180</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
