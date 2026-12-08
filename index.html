@@ -2036,7 +2036,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v183</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v184</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2245,7 +2245,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v183</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v184</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -5183,7 +5183,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v183</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v184</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
@@ -5558,7 +5558,10 @@ function migrateLib(){
 }
 function visF(x,pred){ return fl(x).filter(function(f){ return LIB.folders[f]&&!folderTrashed(f)&&(!pred||pred(f)); }); }
 function foMap(pred){ var o={}; Object.keys(LIB.folders).forEach(function(i){ var f=LIB.folders[i]; if(folderTrashed(i)||(pred&&!pred(i))) return; o[i]={id:i,name:f.name||'Thư mục',parent:f.parent||''}; }); return o; }
-function saveLib(){ try{ localStorage.setItem(LKEY,JSON.stringify(LIB)); return true; }catch(e){ return false; } }
+function saveLib(){ try{ localStorage.setItem(LKEY,JSON.stringify(LIB)); saveLib.bad=0; return true; }catch(e){
+  /* v184: trước đây lỗi này bị nuốt im lặng, nên khi kho trên máy đầy (~5 MB) thì mọi thay đổi (chuyển thư mục…) mất sau khi tải lại trang */
+  var t=Date.now(); if(!saveLib.at||t-saveLib.at>20000){ saveLib.at=t; saveLib.bad=1; try{ say('Bộ nhớ trình duyệt đã đầy nên máy này KHÔNG lưu được thay đổi mới. Thay đổi vẫn được gửi lên kho online nếu đã đăng nhập, nhưng tải lại trang có thể mất. Hãy báo em để chuyển cách lưu.',true); }catch(_){} }
+  return false; } }
 function saveDraft(){
   L.updated=Date.now(); LIB.lessons[L.id]=L; if(LIB.order.indexOf(L.id)<0) LIB.order.unshift(L.id); LIB.current=L.id;
   if(saveLib()) setSaved(false); else $('#saved-t').textContent='Chưa lưu được';
@@ -7496,7 +7499,7 @@ function khoLinkHtml(){
   return '<div class="tw-kho"><span>Link Kho chung (học viên không cần đăng nhập, '+sharedIds().length+' bài của thầy đang ở thư mục KHO TÀI LIỆU CHUNG)</span><input readonly value="'+esc(u)+'" aria-label="Link kho chung" onfocus="this.select()"><button type="button" class="tw-btn" data-cl="copyshared">'+svg('copy')+'Sao chép</button><a class="tw-btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+svg('eye')+'Mở thử</a>'+warn+'</div>';
 }
 function cloudHtml(){
-  var c=cl(), ok=clReady(), st=c.at?'Đồng bộ gần nhất: <b>'+fmtDate(c.at)+'</b>':'Chưa đồng bộ lần nào.';
+  var c=cl(), ok=clReady(), st=c.at?'Đồng bộ gần nhất: <b>'+fmtDate(c.at)+'</b>':'Chưa đồng bộ lần nào.'; var lsz=0; try{ lsz=JSON.stringify(LIB).length/1048576; }catch(_){} st+=' · Bộ nhớ máy: <b'+(lsz>4?' style="color:#d9534f"':'')+'>'+lsz.toFixed(1)+' MB</b> / khoảng 5 MB';
   return '<section class="tw-cloud"><div class="tw-cloud-h"><div><h4>Đồng bộ online <i class="tw-beta">Tự động</i></h4><p>Bài đang soạn dở nằm trên máy này. Bấm <b>Hoàn tất</b> là bài tự lưu lên Supabase, không cần xuất bản. Bài nào ra Kho chung thì thầy xếp ở tab Quản lý bài (thư mục KHO TÀI LIỆU CHUNG); bài còn lại chỉ mình thầy thấy.</p></div>'+(ok?'<span class="tw-cl-on">Đã kết nối</span>':'<span class="tw-cl-on off">Chưa đăng nhập</span>')+'</div>'+
     khoLinkHtml()+
     '<div class="tw-cl-a"><button type="button" class="tw-btn" data-cl="publish"'+(ok?'':' disabled')+'>'+svg('upload')+'Đồng bộ lại ngay</button><button type="button" class="tw-btn" data-cl="restore"'+(ok?'':' disabled')+'>'+svg('download')+'Khôi phục bài từ Supabase</button><span class="tw-cl-st" data-cl-st>'+st+(c.privErr?' <span style="color:#d9534f">'+esc(c.privErr)+'</span>':'')+'</span></div>'+
