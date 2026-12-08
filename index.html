@@ -2036,7 +2036,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v180</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v181</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2245,7 +2245,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v180</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v181</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -5183,7 +5183,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v180</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v181</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
@@ -6991,7 +6991,7 @@ function changed(now,nopub){
   function run(){ refresh(); L.html=cleanHTML(); saveDraft(); }
   function pub(ms){ if(L.done&&clReady()){ clearTimeout(edPubT); edPubT=setTimeout(function(){ autoPub('Đã cập nhật bài trên kho',true); },ms); } }
   /* Lưu ngay (nạp File 1/2/Task, đổi gói…) cũng phải đẩy lên kho, không chỉ khi gõ sửa */
-  if(now){ run(); if(!nopub) pub(1500); } else { setSaved(true); chT=setTimeout(function(){ run(); pub(4000); },450); }
+  if(now){ run(); if(!nopub) pub(400); } else { setSaved(true); chT=setTimeout(function(){ run(); pub(4000); },450); }
 }
 ed.addEventListener('input',function(){ changed(); });
 ed.addEventListener('paste',function(e){
@@ -7477,14 +7477,16 @@ function clRestore(){
   });
 }
 function clPayload(){ changed(true,1); return {app:Object.assign({},LIB.app,{theme:exportTheme()}), lessons:[], shared:sharedLessons(), sfolders:foMap(underChung), at:Date.now()}; }
-function clPublish(){
+function clPublish(force){
   var c=cl(); if(!clReady()) return Promise.reject(new Error('Chưa nhập đủ thông tin kết nối. Cần mã kho và đăng nhập.'));
-  var pd=clPayload(), pv=privPayload(), sig=JSON.stringify([c.id,Object.assign({},pd,{at:0}),Object.assign({},pv,{at:0})]);
-  if(sig===clPublish.last&&!c.privErr) return Promise.resolve().then(function(){ c.at=Date.now(); });
+  /* v181: kho chung (shared) và bài riêng (private) là hai lần tải riêng. Chỉ tải phần nào có đổi, và tải song song thay vì lần lượt */
+  var pd=clPayload(), pv=privPayload(), kd=c.id+'|'+JSON.stringify(Object.assign({},pd,{at:0})), kp=JSON.stringify(Object.assign({},pv,{at:0}));
+  var needD=!!force||kd!==clPublish.lastD, needP=!!force||kp!==clPublish.lastP||!!c.privErr;
+  if(!needD&&!needP) return Promise.resolve().then(function(){ c.at=Date.now(); });
   return authToken().then(function(tok){
-    return clCall('publish_lib_owner',{p_id:c.id,p_data:pd},tok).then(function(){
-      return clCall('save_private',{p_data:pv},tok).then(function(){ delete c.privErr; clPublish.last=sig; },function(e){ c.privErr=(e&&e.status===404)?'Chưa chạy SQL mới (save_private) nên bài riêng chưa được lưu lên Supabase.':clErr(e); });
-    });
+    var a=needD?clCall('publish_lib_owner',{p_id:c.id,p_data:pd},tok).then(function(){ clPublish.lastD=kd; }):Promise.resolve();
+    var b=needP?clCall('save_private',{p_data:pv},tok).then(function(){ delete c.privErr; clPublish.lastP=kp; },function(e){ c.privErr=(e&&e.status===404)?'Chưa chạy SQL mới (save_private) nên bài riêng chưa được lưu lên Supabase.':clErr(e); }):Promise.resolve();
+    return Promise.all([a,b]);
   }).then(function(){ c.at=Date.now(); saveLib(); if(c.privErr) throw new Error(c.privErr); });
 }
 function khoLink(id){ var c=cl(); id=id||c.id; if(!id) return ''; return location.href.split(/[?#]/)[0]+'?kho='+id; }
@@ -7647,7 +7649,7 @@ rrRoot.addEventListener('click',function(e){
     if(!clb.dataset.busy){ clb.dataset.busy='1'; clb.disabled=true;
       if(ka==='test'){ stEl.textContent='Đang kiểm tra…'; clCall('get_lib',{p_id:cl().id||'kiem-tra'}).then(function(j){ stEl.textContent=j?'Kết nối tốt. Kho “'+cl().id+'” đã có dữ liệu.':'Kết nối tốt. Kho chưa có dữ liệu, hãy xuất bản.'; }).catch(function(e){ stEl.textContent=clErr(e); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
       else if(ka==='restore'){ stEl.textContent='Đang tải từ Supabase…'; clRestore().then(function(n){ renderPane(); rrCtl.toast(n?'Đã khôi phục '+n+' bài từ Supabase':'Không có bài mới nào để khôi phục'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
-      else if(ka==='publish'){ stEl.textContent='Đang đồng bộ…'; clPublish().then(function(){ renderPane(); rrCtl.toast('Đã đồng bộ '+doneIds().length+' bài lên Supabase'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
+      else if(ka==='publish'){ stEl.textContent='Đang đồng bộ…'; clPublish(true).then(function(){ renderPane(); rrCtl.toast('Đã đồng bộ '+doneIds().length+' bài lên Supabase'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
     } return; }
   var bk=t.closest('[data-bk]'); if(bk){ var k2=bk.getAttribute('data-bk');
     if(k2==='save'){ var nm='reading-room-sao-luu-'+new Date().toISOString().slice(0,10)+'.json'; Promise.resolve(RD.download(backupData(),nm,'application/json')).then(function(res){ renderPane(); rrCtl.toast(res==='declined'?'Đã huỷ lưu file':'Đã tải “'+nm+'”. Hãy cất vào Google Drive.'); }); }
