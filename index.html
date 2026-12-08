@@ -52,6 +52,7 @@ kbd{font:500 11px/1 var(--ui);color:var(--muted);background:var(--surface-2);bor
   linear-gradient(#f2c230,#f2c230) 7px 9px/18px 3px no-repeat,
   linear-gradient(#4c8df6,#4c8df6) 7px 15px/11px 3px no-repeat,
   linear-gradient(#f2766b,#f2766b) 7px 21px/15px 3px no-repeat,#141a26;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.saved.err{color:#d9534f}
 .brand b{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .brand-t{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-v{font-size:10px;line-height:1;opacity:.55;letter-spacing:.02em}
 .seg{display:flex;gap:2px;background:var(--surface-2);padding:3px;border-radius:11px;border:1px solid var(--line)}
@@ -2036,7 +2037,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v184</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v185</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2245,7 +2246,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v184</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v185</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -5183,7 +5184,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v184</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v185</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
@@ -5509,21 +5510,19 @@ function sample(){ return {id:uid('L'), cat:'ielts', examOn:true, examText:EX_SA
 function blank(){ var fo=(typeof newInFolder==='string'?newInFolder:''); newInFolder=''; return {folders:fo?[fo]:[], id:uid('L'), cat:'', examOn:false, examText:'', examOpen:false, examCheck:true, title:'', subtitle:'', codes:clone(CODES), styles:RD.styles(), html:'<p><br></p>', elicits:{}, notes:{}}; }
 var LKEY='rls:lib:v1';
 var APP_DEF={name:'Reading Room', klass:'Hãy cùng thầy Trí luyện Reading nhé', tagline:'Đọc kỹ, nghĩ sâu, ghi lại điều em hiểu.'};
-var LIB=null, L=null, hadDraft=false;
-try{ LIB=JSON.parse(localStorage.getItem(LKEY)); }catch(e){ LIB=null; }
-if(!LIB||!LIB.lessons){
-  LIB={lessons:{}, order:[], current:null, app:clone(APP_DEF)};
-  var old=null; try{ old=JSON.parse(localStorage.getItem(DKEY)); }catch(e){}
-  var first=(old&&typeof old.html==='string')?old:sample();
-  LIB.lessons[first.id]=first; LIB.order=[first.id]; LIB.current=first.id;
-}
+var LIB=null, L=null, hadDraft=false, BOOTING=true;
+/* v185: Supabase là nơi lưu chính. Thư viện cũ còn trong trình duyệt (nếu có) chỉ dùng để chuyển lên Supabase một lần rồi xoá. */
+var LOCAL_OLD=null; try{ LOCAL_OLD=JSON.parse(localStorage.getItem(LKEY)); }catch(e){ LOCAL_OLD=null; }
+if(!(LOCAL_OLD&&LOCAL_OLD.lessons)) LOCAL_OLD=null;
+LIB=LOCAL_OLD?LOCAL_OLD:{lessons:{}, order:[], current:null, app:clone(APP_DEF)};
+try{ var _cur=localStorage.getItem('rls:cur'); if(_cur&&LIB.lessons[_cur]) LIB.current=_cur; }catch(e){}
 LIB.app=Object.assign(clone(APP_DEF),LIB.app||{});
 LIB.order=LIB.order.filter(function(id){ return LIB.lessons[id]; });
 var CH='chung', CH_NAME='KHO TÀI LIỆU CHUNG';
 LIB.folders=LIB.folders||{}; migrateLib();
 L=LIB.lessons[LIB.current]||LIB.lessons[LIB.order[0]]||null;
 hadDraft=!!L;
-if(!L){ L=sample(); }
+if(!L){ L=sample(); L._ph=1; } /* bài mẫu giữ chỗ: chỉ lưu lên Supabase khi thầy thật sự sửa nó */
 L.elicits=L.elicits||{}; L.notes=L.notes||{}; L.codes=L.codes||clone(CODES); L.styles=RD.styles(L.styles);
 var lastTc='#e03131';
 try{ document.execCommand('defaultParagraphSeparator',false,'p'); }catch(e){}
@@ -5535,6 +5534,7 @@ function setSaved(busy){
   var s=$('#saved'); s.classList.toggle('busy',busy);
   s.querySelector('svg').innerHTML=busy?ICON.loader:ICON.check;
   $('#saved-t').textContent=busy?'Đang lưu…':'Đã lưu';
+  if(!busy&&typeof csStatus==='function') csStatus();
 }
 /* ---------- Thư mục: một bài nằm được trong nhiều thư mục (không nhân bản) ---------- */
 function ensureChung(){ LIB.folders=LIB.folders||{}; var f=LIB.folders[CH]; if(!f) f=LIB.folders[CH]={id:CH,parent:'',created:Date.now()}; f.name=CH_NAME; f.system=true; f.parent=''; delete f.trashed; }
@@ -5558,11 +5558,16 @@ function migrateLib(){
 }
 function visF(x,pred){ return fl(x).filter(function(f){ return LIB.folders[f]&&!folderTrashed(f)&&(!pred||pred(f)); }); }
 function foMap(pred){ var o={}; Object.keys(LIB.folders).forEach(function(i){ var f=LIB.folders[i]; if(folderTrashed(i)||(pred&&!pred(i))) return; o[i]={id:i,name:f.name||'Thư mục',parent:f.parent||''}; }); return o; }
-function saveLib(){ try{ localStorage.setItem(LKEY,JSON.stringify(LIB)); saveLib.bad=0; return true; }catch(e){
-  /* v184: trước đây lỗi này bị nuốt im lặng, nên khi kho trên máy đầy (~5 MB) thì mọi thay đổi (chuyển thư mục…) mất sau khi tải lại trang */
-  var t=Date.now(); if(!saveLib.at||t-saveLib.at>20000){ saveLib.at=t; saveLib.bad=1; try{ say('Bộ nhớ trình duyệt đã đầy nên máy này KHÔNG lưu được thay đổi mới. Thay đổi vẫn được gửi lên kho online nếu đã đăng nhập, nhưng tải lại trang có thể mất. Hãy báo em để chuyển cách lưu.',true); }catch(_){} }
-  return false; } }
+function legacySaveLib(){ try{ localStorage.setItem(LKEY,JSON.stringify(LIB)); return true; }catch(e){ return false; } }
+function saveLib(){
+  try{ if(LIB.current) localStorage.setItem('rls:cur',LIB.current); }catch(_){}
+  if(typeof CS==='undefined') return true;
+  if(CS.legacy) return legacySaveLib();
+  if(!CS.flushing&&CS.ready){ CS.pend=true; clearTimeout(CS.timer); CS.timer=setTimeout(function(){ CS.pend=false; csSync().catch(csWarn); },1500); }
+  csStatus(); return true;
+}
 function saveDraft(){
+  if(L&&L._ph){ if(BOOTING&&!LIB.lessons[L.id]) return; delete L._ph; }
   L.updated=Date.now(); LIB.lessons[L.id]=L; if(LIB.order.indexOf(L.id)<0) LIB.order.unshift(L.id); LIB.current=L.id;
   if(saveLib()) setSaved(false); else $('#saved-t').textContent='Chưa lưu được';
 }
@@ -7243,7 +7248,7 @@ function showHome(v){
   if(!$('#studio').hidden||!$('#preview').hidden){ if(!$('#preview').hidden) setMode('edit'); changed(true); }
   document.body.classList.add('rr-on');
   if(!rrCtl) rrCtl=RR.init({root:rrRoot, mode:'studio', studentHref:function(){ return khoLink('chung'); }, shareFolder:function(f){ var u=khoLink('chung'); if(!u||!f||!underChung(f)) return ''; return f===CH?u+'#/lib':u+'#/lib/'+encodeURIComponent(f); }, app:function(){ return LIB.app; }, lessons:libLessons, folders:function(){ return foMap(); }, foRoot:'',
-    status:function(){ return {st:'new',p:0}; }, teacher:renderTeacherHub, lstats:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_lesson_stats',{}); }, usage:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_usage',{}); }, stats:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_stats',{}); }, gate:{ok:authOk,name:authName,role:function(){ return isOwnerRole()?'Owner':''; },login:authLogin,register:authRegister,logout:authLogout}, onEdit:function(){ leaveHome(); }, onBack:function(){ document.body.classList.add('rr-on'); if($('#preview')&&!$('#preview').hidden) setMode('edit'); },
+    status:function(){ return {st:'new',p:0}; }, teacher:renderTeacherHub, lstats:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_lesson_stats',{}); }, usage:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_usage',{}); }, stats:function(){ var c=cl(); if(!(c&&clUrl(c.url)&&c.key)) return Promise.resolve(null); return clCall('get_stats',{}); }, gate:{ok:authOk,name:authName,role:function(){ return isOwnerRole()?'Owner':''; },login:authLogin,register:authRegister,logout:function(){ authLogout(); try{ localStorage.removeItem('rls:cur'); }catch(_){} setTimeout(function(){ location.reload(); },50); }}, onEdit:function(){ leaveHome(); }, onBack:function(){ document.body.classList.add('rr-on'); if($('#preview')&&!$('#preview').hidden) setMode('edit'); },
     openLesson:function(x,host){ return RD.mount(host,x,{},{persist:false}); }});
   rrCtl.show(v||'home');
 }
@@ -7263,6 +7268,7 @@ function exportTheme(){ return LIB.app.theme||(rrCtl&&rrCtl.theme())||curTheme()
 function libFileName(){ return RD.slug(LIB.app.file||((LIB.app.name||'reading-room')+'-kho-bai'))+'.html'; }
 var arDone=false, arBusy=false;
 function autoRestore(force){
+  if(!CS.legacy){ csLoad(force).catch(function(){}); return; }
   if(arBusy||(arDone&&!force)||!clReady()||!isOwnerRole()) return; arBusy=true;
   clRestore().then(function(n){ arBusy=false; arDone=true; if(n){ try{ hubRefresh(); }catch(_){} try{ rrCtl.toast('Đã đồng bộ '+n+' bài từ kho online'); }catch(_){} } autoPub('',true); },
     function(e){ arBusy=false; arDone=true; if(e&&e.found){ try{ hubRefresh(); }catch(_){} } var st=e&&e.status; var m=(st===404||/Could not find the function/i.test(String(e&&e.message||'')))?'Chưa có hàm load_private/save_private trên Supabase nên không lấy được bài từ máy khác. Hãy chạy file SQL mới trong SQL Editor.'+(e&&e.found?' Đã lấy lại '+e.found+' bài từ Kho chung.':''):clErr(e); if(st===404||/Could not find the function/i.test(String(e&&e.message||''))){ cl().privErr='Chưa chạy SQL mới (save_private/load_private) trên Supabase.'; saveLib(); try{ hubRefresh(); }catch(_){} } try{ rrCtl.toast(m); }catch(_){} });
@@ -7480,7 +7486,7 @@ function clRestore(){
   });
 }
 function clPayload(){ changed(true,1); return {app:Object.assign({},LIB.app,{theme:exportTheme()}), lessons:[], shared:sharedLessons(), sfolders:foMap(underChung), at:Date.now()}; }
-function clPublish(force){
+function legacyPublish(force){
   var c=cl(); if(!clReady()) return Promise.reject(new Error('Chưa nhập đủ thông tin kết nối. Cần mã kho và đăng nhập.'));
   /* v181: kho chung (shared) và bài riêng (private) là hai lần tải riêng. Chỉ tải phần nào có đổi, và tải song song thay vì lần lượt */
   var pd=clPayload(), pv=privPayload(), kd=c.id+'|'+JSON.stringify(Object.assign({},pd,{at:0})), kp=JSON.stringify(Object.assign({},pv,{at:0}));
@@ -7492,6 +7498,126 @@ function clPublish(force){
     return Promise.all([a,b]);
   }).then(function(){ c.at=Date.now(); saveLib(); if(c.privErr) throw new Error(c.privErr); });
 }
+function clPublish(force){
+  if(CS.legacy) return legacyPublish(force);
+  if(force&&L&&!$('#studio').hidden){ CS.flushing=true; try{ changed(true,1); }catch(_){} CS.flushing=false; }
+  return csSync(force);
+}
+/* ---------- v185: Supabase là nơi lưu chính (mỗi bài một dòng trong owner_lessons) ---------- */
+var PUBV='185';
+var CS={ready:false,legacy:false,loading:false,err:'',sig:{},msig:'',ksig:'',busy:false,pend:false,again:false,againF:false,waiters:[],timer:0,p:null,flushing:false,lastOk:0,migr:!!LOCAL_OLD,warnAt:0};
+function csHash(s){ var h1=0xdeadbeef,h2=0x41c6ce57; for(var i=0,ch;i<s.length;i++){ ch=s.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (h2>>>0).toString(36)+'.'+(h1>>>0).toString(36)+'.'+s.length; }
+function csCanon(v){ if(v===null||v===undefined||typeof v!=='object') return JSON.stringify(v===undefined?null:v); if(Array.isArray(v)) return '['+v.map(csCanon).join(',')+']'; return '{'+Object.keys(v).sort().filter(function(k){ return v[k]!==undefined&&typeof v[k]!=='function'; }).map(function(k){ return JSON.stringify(k)+':'+csCanon(v[k]); }).join(',')+'}'; }
+function csErrMsg(e){ var m=String(e&&e.message||e||''); if((e&&e.status===404)||/Could not find the function/i.test(m)) return 'Chưa chạy file SQL v185 (lib_load / lib_save) trên Supabase.'; if(/auth_none|auth_expired/.test(m)) return 'Phiên đăng nhập đã hết. Hãy đăng nhập lại để lưu bài lên Supabase.'; return clErr(e); }
+function csWarn(e){ var t=Date.now(); if(t-CS.warnAt<15000) return; CS.warnAt=t; try{ say('Chưa lưu được lên Supabase: '+csErrMsg(e),true); }catch(_){} }
+function csShared(id){ var x=LIB.lessons[id]; return !!(x&&x.done&&x.shared&&!lsnTrashed(x)); }
+function csLsig(id){ var x=LIB.lessons[id], d=csHash(JSON.stringify(x)); return {d:d,k:csShared(id)?d+'|'+JSON.stringify(visF(x,underChung))+'|'+authName()+'|'+PUBV:'-'}; }
+function csMeta(){ var c=cl(); return {folders:LIB.folders||{},order:LIB.order||[],app:Object.assign({},LIB.app,{theme:exportTheme()}),sfolders:foMap(underChung),kho:c.id||'',lastBackup:LIB.lastBackup||0}; }
+function csKho(m){ return csHash(csCanon({app:m.app,sh:sharedIds(),sf:m.sfolders,kho:m.kho})); }
+function csDiff(force){
+  var up=[], del=[], pubCh=!!force;
+  Object.keys(LIB.lessons).forEach(function(id){ var x=LIB.lessons[id]; if(!x||typeof x!=='object') return; var s=csLsig(id), o=CS.sig[id];
+    if(force||!o||o.d!==s.d||o.k!==s.k){ up.push(id); if((o?o.k:'-')!==s.k) pubCh=true; } });
+  Object.keys(CS.sig).forEach(function(id){ if(!LIB.lessons[id]){ del.push(id); if(CS.sig[id].k!=='-') pubCh=true; } });
+  var m=csMeta(), ms=csHash(csCanon(m)), ks=csKho(m), okKho=/^[a-z0-9-]{3,40}$/.test(m.kho)&&m.kho!=='chung';
+  var metaCh=!!force||ms!==CS.msig, rebuild=okKho&&(pubCh||ks!==CS.ksig);
+  if(!up.length&&!del.length&&!metaCh&&!rebuild) return null;
+  return {up:up,del:del,meta:m,ms:ms,ks:ks,metaCh:metaCh,rebuild:rebuild};
+}
+function csSend(d,tok){
+  var chunks=[], cur=[], size=0, by=authName();
+  d.up.forEach(function(id){ var x=LIB.lessons[id], s=csLsig(id), pub=null;
+    if(s.k!=='-'){ pub=withFo(cleanLessonOf(id===L.id?L:x),x,underChung); if(pub){ pub.by=by; pub._pv=PUBV; } }
+    var item={id:id,data:x,pub:pub}, n=JSON.stringify(item).length;
+    if(cur.length&&size+n>2500000){ chunks.push(cur); cur=[]; size=0; }
+    cur.push({item:item,sig:s}); size+=n; });
+  chunks.push(cur);
+  var i=0;
+  function next(){
+    var ch=chunks[i], last=i===chunks.length-1;
+    return clCall('lib_save',{p_lessons:ch.map(function(c){ return c.item; }),p_delete:last?d.del:[],p_meta:last&&d.metaCh?d.meta:null,p_rebuild:!!(last&&d.rebuild)},tok).then(function(){
+      ch.forEach(function(c){ CS.sig[c.item.id]=c.sig; });
+      if(last){ d.del.forEach(function(id){ delete CS.sig[id]; }); if(d.metaCh) CS.msig=d.ms; if(d.rebuild) CS.ksig=d.ks; return; }
+      i++; return next();
+    });
+  }
+  return next();
+}
+function csAgain(){
+  if(!CS.again) return; var w=CS.waiters, f=CS.againF; CS.waiters=[]; CS.again=false; CS.againF=false;
+  csSync(f).then(function(){ w.forEach(function(x){ x[0](); }); },function(e){ w.forEach(function(x){ x[1](e); }); });
+}
+function csSync(force){
+  if(CS.legacy) return legacyPublish(force);
+  if(!CS.ready) return Promise.reject(new Error(CS.loading?'Đang tải thư viện từ Supabase, vài giây nữa web sẽ tự lưu.':(CS.err||'Chưa tải được thư viện từ Supabase (cần đăng nhập).')));
+  if(CS.busy){ CS.again=true; CS.againF=CS.againF||!!force; return new Promise(function(a,b){ CS.waiters.push([a,b]); }); }
+  var d; try{ d=csDiff(force); }catch(e){ return Promise.reject(e); }
+  if(!d){ csDropLocal(); csStatus(); return Promise.resolve(); }
+  CS.busy=true; csStatus();
+  CS.p=authToken().then(function(tok){ return csSend(d,tok); }).then(function(){
+    CS.err=''; CS.lastOk=Date.now(); var c=cl(); c.at=CS.lastOk; delete c.privErr; CS.busy=false; csStatus(); csDropLocal(); csAgain();
+  },function(e){ CS.err=csErrMsg(e); CS.busy=false; csStatus(); csAgain(); throw new Error(CS.err); });
+  return CS.p;
+}
+function csDropLocal(){
+  if(!CS.migr||CS.busy||CS.pend) return; var d=null; try{ d=csDiff(false); }catch(_){ return; } if(d) return;
+  CS.migr=false; try{ localStorage.removeItem(LKEY); localStorage.removeItem(DKEY); }catch(_){}
+  try{ say('Đã chuyển toàn bộ bài lên Supabase. Trình duyệt không còn giữ bài nữa.'); }catch(_){}
+}
+function csStatus(){
+  var t=CS.legacy?'Đã lưu trên máy (chưa chạy SQL v185)':CS.loading?'Đang tải từ Supabase…':(CS.busy||CS.pend)?'Đang lưu lên Supabase…':CS.err?'Chưa lưu lên Supabase':!CS.ready?(authOk()?'Chưa tải được từ Supabase':'Chưa đăng nhập: bài chưa được lưu'):'Đã lưu lên Supabase';
+  var el=document.getElementById('saved-t'), w=document.getElementById('saved'); if(el) el.textContent=t;
+  if(w){ var bad=!!(CS.err||(!CS.ready&&!CS.loading&&!CS.legacy)); w.classList.toggle('busy',!!(CS.busy||CS.pend||CS.loading)); w.classList.toggle('err',bad); w.title=CS.err||t; }
+}
+function csMerge(r){
+  var m=(r&&r.meta&&typeof r.meta==='object')?r.meta:{}, srv={}, info={};
+  ((r&&r.lessons)||[]).forEach(function(o){ if(o&&o.id&&o.data&&typeof o.data==='object'){ srv[o.id]=o.data; info[o.id]={sh:!!o.shared,ok:!!o.shared&&o.pv===PUBV}; } });
+  var hasSrv=Object.keys(srv).length>0, res={}, k;
+  for(k in srv) res[k]=srv[k];
+  var cands=[];
+  /* bài đang có trong trang (bản cũ của trình duyệt hoặc vừa soạn khi chưa tải xong); bài đã đồng bộ và không đổi thì bỏ qua để không hồi sinh bài đã xoá ở máy khác */
+  var mem={}; Object.keys(LIB.lessons||{}).forEach(function(id){ var o=CS.sig[id]; if(o&&o.d===csHash(JSON.stringify(LIB.lessons[id]))) return; mem[id]=LIB.lessons[id]; });
+  cands.push({lessons:mem,folders:LIB.folders||{},order:LIB.order||[]});
+  var lg=r&&r.legacy; if(!hasSrv&&lg&&lg.lessons){ cands.push({lessons:lg.lessons,folders:lg.folders||{},order:lg.order||[]}); CS.migr=true; }
+  var fol={}; Object.keys(m.folders||{}).forEach(function(f){ fol[f]=m.folders[f]; });
+  var ord=Array.isArray(m.order)?m.order.slice():[];
+  cands.forEach(function(c){
+    Object.keys(c.lessons||{}).forEach(function(id){ var x=c.lessons[id]; if(!x||typeof x!=='object') return; var cur=res[id]; if(!cur||(x.updated||0)>(cur.updated||0)) res[id]=x; });
+    Object.keys(c.folders||{}).forEach(function(f){ var x=c.folders[f], cur=fol[f]; if(!x) return; if(!cur||(!x.system&&(x.updated||0)>(cur.updated||0))) fol[f]=x; });
+    (c.order||[]).forEach(function(id){ if(ord.indexOf(id)<0) ord.push(id); });
+  });
+  Object.keys(res).forEach(function(id){ if(ord.indexOf(id)<0) ord.push(id); });
+  if(L&&L.id&&res[L.id]&&res[L.id]!==L){ if((res[L.id].updated||0)>(L.updated||0)){ L=res[L.id]; try{ if(!$('#studio').hidden) loadUI(); }catch(_){} } else res[L.id]=L; }
+  LIB.lessons=res; LIB.folders=fol; LIB.order=ord.filter(function(id){ return res[id]; });
+  if(m.app&&typeof m.app==='object') LIB.app=Object.assign(clone(APP_DEF),m.app);
+  if(m.lastBackup) LIB.lastBackup=Math.max(LIB.lastBackup||0,m.lastBackup);
+  var c=cl(); if(m.kho) c.id=m.kho; if(!c.id&&AUTH&&AUTH.email){ var s=String(AUTH.email).split('@')[0].replace(/[^a-z0-9-]/g,'-'); if(s.length>=3) c.id=s; }
+  if(!LIB.current||!res[LIB.current]) LIB.current=L&&res[L.id]?L.id:(LIB.order[0]||null);
+  migrateLib();
+  CS.sig={};
+  Object.keys(srv).forEach(function(id){ if(res[id]!==srv[id]) return; var s=csLsig(id), sh=csShared(id), inf=info[id];
+    if(sh&&!inf.ok) s.k='?'; else if(!sh&&inf.sh) s.k='?'; CS.sig[id]=s; });
+  CS.msig=hasSrv||r&&r.meta&&Object.keys(r.meta).length?csHash(csCanon(m)):'';
+  var cm=csMeta(); CS.ksig=(CS.msig&&CS.msig===csHash(csCanon(cm)))?csKho(cm):'';
+  return LIB.order.length;
+}
+function csLoad(force){
+  if(CS.legacy||CS.loading||(CS.ready&&!force)||!authOk()||!isOwnerRole()) return Promise.resolve(LIB.order.length);
+  CS.loading=true; CS.err=''; csStatus();
+  return authToken().then(function(tok){ return clCall('lib_load',{},tok); }).then(function(r){
+    var n=csMerge(r||{}); CS.loading=false; CS.ready=true; csStatus();
+    try{ hubRefresh(); }catch(_){} try{ if(typeof hubRefresh2==='function') hubRefresh2(); }catch(_){}
+    return csSync().then(function(){ return n; },function(e){ csWarn(e); return n; });
+  },function(e){
+    CS.loading=false;
+    if((e&&e.status===404)||/Could not find the function/i.test(String(e&&e.message||''))){
+      CS.legacy=true; if(!LOCAL_OLD){ try{ var o=JSON.parse(localStorage.getItem(LKEY)); if(o&&o.lessons){ LIB=o; migrateLib(); } }catch(_){} }
+      csStatus(); csWarn(new Error('Chưa chạy file SQL v185 trên Supabase nên web tạm lưu theo cách cũ.')); arDone=false; autoRestore(); return LIB.order.length; }
+    CS.err=csErrMsg(e); csStatus(); csWarn(e); throw e;
+  });
+}
+window.addEventListener('beforeunload',function(e){ if(CS.busy||CS.pend||(CS.ready&&CS.err)){ e.preventDefault(); e.returnValue=''; return ''; } });
+setTimeout(function(){ if(authOk()&&isOwnerRole()) csLoad().catch(function(){}); else csStatus(); },0);
 function khoLink(id){ var c=cl(); id=id||c.id; if(!id) return ''; return location.href.split(/[?#]/)[0]+'?kho='+id; }
 function khoLinkHtml(){
   var u=khoLink('chung'); if(!u) return '';
@@ -7499,10 +7625,10 @@ function khoLinkHtml(){
   return '<div class="tw-kho"><span>Link Kho chung (học viên không cần đăng nhập, '+sharedIds().length+' bài của thầy đang ở thư mục KHO TÀI LIỆU CHUNG)</span><input readonly value="'+esc(u)+'" aria-label="Link kho chung" onfocus="this.select()"><button type="button" class="tw-btn" data-cl="copyshared">'+svg('copy')+'Sao chép</button><a class="tw-btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+svg('eye')+'Mở thử</a>'+warn+'</div>';
 }
 function cloudHtml(){
-  var c=cl(), ok=clReady(), st=c.at?'Đồng bộ gần nhất: <b>'+fmtDate(c.at)+'</b>':'Chưa đồng bộ lần nào.'; var lsz=0; try{ lsz=JSON.stringify(LIB).length/1048576; }catch(_){} st+=' · Bộ nhớ máy: <b'+(lsz>4?' style="color:#d9534f"':'')+'>'+lsz.toFixed(1)+' MB</b> / khoảng 5 MB';
+  var c=cl(), ok=clReady(), st=c.at?'Đồng bộ gần nhất: <b>'+fmtDate(c.at)+'</b>':'Chưa đồng bộ lần nào.'; st+=CS.legacy?' · <b style="color:#d9534f">Chưa chạy SQL v185: bài còn lưu trên trình duyệt</b>':(CS.ready?' · Mỗi bài lưu riêng trên Supabase, trình duyệt không giữ bài'+(CS.err?' · <span style="color:#d9534f">'+esc(CS.err)+'</span>':''):'');
   return '<section class="tw-cloud"><div class="tw-cloud-h"><div><h4>Đồng bộ online <i class="tw-beta">Tự động</i></h4><p>Bài đang soạn dở nằm trên máy này. Bấm <b>Hoàn tất</b> là bài tự lưu lên Supabase, không cần xuất bản. Bài nào ra Kho chung thì thầy xếp ở tab Quản lý bài (thư mục KHO TÀI LIỆU CHUNG); bài còn lại chỉ mình thầy thấy.</p></div>'+(ok?'<span class="tw-cl-on">Đã kết nối</span>':'<span class="tw-cl-on off">Chưa đăng nhập</span>')+'</div>'+
     khoLinkHtml()+
-    '<div class="tw-cl-a"><button type="button" class="tw-btn" data-cl="publish"'+(ok?'':' disabled')+'>'+svg('upload')+'Đồng bộ lại ngay</button><button type="button" class="tw-btn" data-cl="restore"'+(ok?'':' disabled')+'>'+svg('download')+'Khôi phục bài từ Supabase</button><span class="tw-cl-st" data-cl-st>'+st+(c.privErr?' <span style="color:#d9534f">'+esc(c.privErr)+'</span>':'')+'</span></div>'+
+    '<div class="tw-cl-a"><button type="button" class="tw-btn" data-cl="publish"'+(ok?'':' disabled')+'>'+svg('upload')+'Đồng bộ lại ngay</button><button type="button" class="tw-btn" data-cl="restore"'+(ok?'':' disabled')+'>'+svg('download')+'Tải lại từ Supabase</button><span class="tw-cl-st" data-cl-st>'+st+(c.privErr?' <span style="color:#d9534f">'+esc(c.privErr)+'</span>':'')+'</span></div>'+
     '<details class="tw-adv"><summary>Cài đặt nâng cao</summary><div class="tw-cl-grid">'+
       '<label>Địa chỉ dự án Supabase<input data-cl-f="url" value="'+esc(c.url)+'" placeholder="https://abcdxyz.supabase.co" autocomplete="off" spellcheck="false"></label>'+
       '<label>Khoá công khai (anon key)<input data-cl-f="key" value="'+esc(c.key)+'" placeholder="eyJhbGciOi…" autocomplete="off" spellcheck="false"></label>'+
@@ -7651,7 +7777,7 @@ rrRoot.addEventListener('click',function(e){
     if(ka==='copylink'){ var ul=khoLink(); RD.copy(ul).then(function(ok){ rrCtl.toast(ok?'Đã sao chép link học viên':'Hãy bấm Ctrl+C để chép'); }); return; }
     if(!clb.dataset.busy){ clb.dataset.busy='1'; clb.disabled=true;
       if(ka==='test'){ stEl.textContent='Đang kiểm tra…'; clCall('get_lib',{p_id:cl().id||'kiem-tra'}).then(function(j){ stEl.textContent=j?'Kết nối tốt. Kho “'+cl().id+'” đã có dữ liệu.':'Kết nối tốt. Kho chưa có dữ liệu, hãy xuất bản.'; }).catch(function(e){ stEl.textContent=clErr(e); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
-      else if(ka==='restore'){ stEl.textContent='Đang tải từ Supabase…'; clRestore().then(function(n){ renderPane(); rrCtl.toast(n?'Đã khôi phục '+n+' bài từ Supabase':'Không có bài mới nào để khôi phục'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
+      else if(ka==='restore'){ stEl.textContent='Đang tải từ Supabase…'; (CS.legacy?clRestore():csLoad(true)).then(function(n){ renderPane(); rrCtl.toast(n?'Đã khôi phục '+n+' bài từ Supabase':'Không có bài mới nào để khôi phục'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
       else if(ka==='publish'){ stEl.textContent='Đang đồng bộ…'; clPublish(true).then(function(){ renderPane(); rrCtl.toast('Đã đồng bộ '+doneIds().length+' bài lên Supabase'); }).catch(function(e){ stEl.textContent=clErr(e); rrCtl.toast(clErr(e)); }).then(function(){ delete clb.dataset.busy; clb.disabled=false; }); }
     } return; }
   var bk=t.closest('[data-bk]'); if(bk){ var k2=bk.getAttribute('data-bk');
@@ -7860,12 +7986,12 @@ function paneDrive(){
   var tr=0; Object.keys(LIB.folders).forEach(function(i){ if(LIB.folders[i].trashed) tr++; }); LIB.order.forEach(function(i){ if(LIB.lessons[i]&&LIB.lessons[i].trashed) tr++; });
   var nLoose=LIB.order.filter(function(i){ var x=LIB.lessons[i]; return x&&dvLoose(x); }).length;
   var secs=[['my','folder','Tất cả bài đọc'],['loose','inbox','Bài chưa phân'+(nLoose?' ('+nLoose+')':'')],['recent','clock','Gần đây'],['starred','star','Có gắn dấu sao'],['trash','trash','Thùng rác'+(tr?' ('+tr+')':'')]];
-  var bytes=0; try{ bytes=(localStorage.getItem(LKEY)||'').length*2; }catch(e){}
-  var pct=Math.min(100,Math.round(bytes/(5*1024*1024)*100)), nF=Object.keys(LIB.folders).length;
+  var bytes=0; try{ bytes=CS.legacy?(localStorage.getItem(LKEY)||'').length*2:0; }catch(e){}
+  var pct=CS.legacy?Math.min(100,Math.round(bytes/(5*1024*1024)*100)):100, nF=Object.keys(LIB.folders).length;
   return '<div class="dv" data-dv tabindex="0" aria-label="Quản lý bài đọc">'+
    '<aside class="dv-side"><div class="dv-newwrap"><button type="button" class="dv-new" data-dva="newmenu">'+svg('plus')+'<span>Mới</span></button></div>'+
    '<nav aria-label="Khu vực">'+secs.map(function(s){ return '<button type="button" class="dv-nav'+(DV.sec===s[0]?' on':'')+'" data-dvnav="'+s[0]+'" '+(s[0]==='my'?'data-dvdrop="" ':'')+'>'+dvIc(s[1])+'<span>'+s[2]+'</span></button>'; }).join('')+'</nav>'+
-   '<div class="dv-store"><div class="dv-bar2"><i style="width:'+Math.max(2,pct)+'%"></i></div><small>'+LIB.order.length+' bài · '+nF+' thư mục<br>Bộ nhớ trình duyệt: '+(bytes/1048576).toFixed(1)+' MB / ~5 MB</small></div></aside>'+
+   '<div class="dv-store"><div class="dv-bar2"><i style="width:'+Math.max(2,pct)+'%"></i></div><small>'+LIB.order.length+' bài · '+nF+' thư mục<br>'+(CS.legacy?'Bộ nhớ trình duyệt: '+(bytes/1048576).toFixed(1)+' MB / ~5 MB':(CS.ready?'Lưu trên Supabase':(CS.loading?'Đang tải từ Supabase…':'Chưa nối Supabase')))+'</small></div></aside>'+
    '<section class="dv-main"><div class="dv-top" data-dv-top></div><div class="dv-selbar" data-dv-selbar hidden></div><div class="dv-area" data-dv-area></div></section>'+
    '<aside class="dv-info" data-dv-info hidden></aside><div class="dv-snack" data-dv-snack role="status" hidden></div></div>';
 }
@@ -8370,6 +8496,6 @@ rrRoot.addEventListener('focusout',function(e){ if(e.target.hasAttribute&&e.targ
 loadUI(); topH();
 document.documentElement.style.setProperty('--tc',lastTc);
 var seenHelp=false; try{ seenHelp=!!localStorage.getItem(HKEY); }catch(e){}
-saveLib(); showHome('home');
+saveLib(); showHome('home'); BOOTING=false;
 })();
 </script>
