@@ -53,6 +53,7 @@ kbd{font:500 11px/1 var(--ui);color:var(--muted);background:var(--surface-2);bor
   linear-gradient(#4c8df6,#4c8df6) 7px 15px/11px 3px no-repeat,
   linear-gradient(#f2766b,#f2766b) 7px 21px/15px 3px no-repeat,#141a26;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .brand b{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand-t{display:flex;flex-direction:column;gap:3px;min-width:0}.brand-v{font-size:10px;line-height:1;opacity:.55;letter-spacing:.02em}
 .seg{display:flex;gap:2px;background:var(--surface-2);padding:3px;border-radius:11px;border:1px solid var(--line)}
 .seg button{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 var(--ui);border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
 .seg button svg.i{width:16px;height:16px}
@@ -425,7 +426,7 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
   .toolbar{overflow-x:auto;justify-content:flex-start;width:100%;scrollbar-width:none}
   .toolbar::-webkit-scrollbar{display:none}
   .bubble .bb-code b{display:none}
-  .saved span,.brand b{display:none}
+  .saved span,.brand b{display:none}.brand-t{display:none}
   .brand,.top-act{flex:0 0 auto}
   .top{justify-content:space-between}
   .seg button span{display:none}
@@ -1877,6 +1878,7 @@ html.rd-dr-open .rr-themes{right:calc(min(410px,100vw) + 14px + env(safe-area-in
 @media (prefers-reduced-motion:reduce){.rr-sk{animation:none}}
 .rr-logo{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--rr-fg);padding:4px 8px 4px 2px;margin-right:6px;border-radius:12px;cursor:pointer;font:700 15px/1 var(--rr-ui);letter-spacing:-.005em}
 .rr-logo svg{flex:none;color:var(--rr-accent)}
+.rr-lt{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.rr-ver{font:500 10px/1 var(--rr-ui);letter-spacing:.02em;opacity:.55}
 .rr-logo:hover{background:color-mix(in srgb,var(--rr-fg) 8%,transparent)}
 .rr-logo:focus-visible{outline:2px solid var(--rr-accent);outline-offset:2px}
 @media (max-width:640px){.rr-logo b{display:none}}
@@ -2034,7 +2036,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><b>Reading Lesson Studio</b></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v180</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -5181,7 +5183,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<b>Reading Room</b></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v180</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
