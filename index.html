@@ -918,7 +918,7 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
 .rd-count{min-width:20px;padding:3px 6px;border-radius:999px;background:var(--rd-accent);color:var(--rd-paper);font-size:11px;font-variant-numeric:tabular-nums}
 .rd-tip{font-size:12.5px;color:var(--rd-muted);margin:10px 0 0}
 
-.rd{--fs:14}.rd-text{font-family:var(--rd-read);font-size:14px;line-height:1.72;max-width:820px}
+.rd{--fs:16}.rd-text{font-family:var(--rd-read);font-size:16px;line-height:1.72;max-width:820px}
 .rd-text p{margin:0 0 1.1em}
 .rd-row{display:grid;grid-template-columns:minmax(0,1fr)}
 .rd{--panel:var(--rd-paper);--panel-ink:var(--rd-ink);--panel-radius:16px;--panel-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 1px var(--rd-line);--panel-img:none}
@@ -1083,8 +1083,8 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
   .rd-pop{left:12px!important;right:12px;width:auto;max-width:520px;margin:0 auto;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:600px){
-  .rd{--fs:13.6}
-  .rd-text{font-size:13.6px}
+  .rd{--fs:15.6}
+  .rd-text{font-size:15.6px}
   .rd-pop{left:12px!important;right:12px;width:auto;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 }
 
@@ -1205,9 +1205,9 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
 .rd-terms a:hover{background:var(--rd-accent-soft)}
 
 /* Elicit: one-line cards. Hover shows the full question, click opens the answer box. */
-.rd-qc{position:relative;padding:0;border:0;background:none;margin:0 0 8px;height:calc(calc(var(--fs,14) * var(--z,1) * 1px) * 1.45 + 16px);border-radius:10px;box-shadow:none}
-.rd-qc .rd-box{position:absolute;left:0;right:0;top:0;min-height:calc(calc(var(--fs,14) * var(--z,1) * 1px) * 1.45 + 16px);background:var(--rd-paper);border:1px solid var(--rd-line);border-radius:10px;padding:7px 10px;transition:border-color .2s,box-shadow .2s}
-.rd-qc .rd-cl{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;font:500 calc(var(--fs,14) * var(--z,1) * 1px)/1.45 var(--rd-ui);color:var(--rd-ink)}
+.rd-qc{position:relative;padding:0;border:0;background:none;margin:0 0 8px;height:calc(calc(var(--fs,16) * var(--z,1) * 1px) * 1.45 + 16px);border-radius:10px;box-shadow:none}
+.rd-qc .rd-box{position:absolute;left:0;right:0;top:0;min-height:calc(calc(var(--fs,16) * var(--z,1) * 1px) * 1.45 + 16px);background:var(--rd-paper);border:1px solid var(--rd-line);border-radius:10px;padding:7px 10px;transition:border-color .2s,box-shadow .2s}
+.rd-qc .rd-cl{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:0;margin:0;cursor:pointer;font:500 calc(var(--fs,16) * var(--z,1) * 1px)/1.45 var(--rd-ui);color:var(--rd-ink)}
 .rd-qc .rd-cl:focus-visible{outline:2px solid var(--rd-accent);outline-offset:3px;border-radius:6px}
 .rd-qc .rd-cl .n{flex:none;font:700 10.5px/1 var(--rd-ui);color:var(--rd-accent);background:var(--rd-accent-soft);border-radius:999px;padding:3px 7px}
 .rd-qc .rd-cl .t{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1233,24 +1233,24 @@ html[data-th] .sheet{--ink:#1f2430;--muted:#5b6577;--line:#e4e7ec;--surface:#fff
 .rd-qc.locked .rd-more{display:none}
 
 /* ---- Mở rộng vùng đọc theo cỡ màn hình ---- */
-@media (min-width:700px) and (max-width:1079px){.rd-wrap{max-width:900px}.rd{--fs:17.5}.rd-text{max-width:780px;font-size:17.5px}.rd-head{max-width:780px}}
+@media (min-width:700px) and (max-width:1079px){.rd-wrap{max-width:900px}.rd{--fs:19.5}.rd-text{max-width:780px;font-size:19.5px}.rd-head{max-width:780px}}
 @media (min-width:1500px){
   .rd-wrap{max-width:1650px}
-  .rd{--fs:18.3}
-  .rd-text{font-size:18.3px}
+  .rd{--fs:20.3}
+  .rd-text{font-size:20.3px}
   .rd-head{max-width:820px}
   .rd-row > .rd-nb .rd-nb-p{font-size:15px}
 }
 @media (min-width:1900px){
   .rd-wrap{max-width:1760px}
-  .rd{--fs:19.8}
-  .rd-text{font-size:19.8px}
+  .rd{--fs:21.8}
+  .rd-text{font-size:21.8px}
   .rd-head{max-width:960px}
 }
 @media (min-width:2400px){
   .rd-wrap{max-width:1900px}
-  .rd{--fs:22}
-  .rd-text{font-size:22px}
+  .rd{--fs:24}
+  .rd-text{font-size:24px}
 }
 @media (min-width:1500px){
   .rd.qopen .rd-wrap{max-width:min(1450px,calc(100vw - 440px))}
@@ -1291,7 +1291,7 @@ html.rd-ex-open .rd-tts{left:0;right:424px;transform:none;margin:0 auto;width:mi
 /* ---- Bản dịch song song: màn rộng 2 cột, màn hẹp dưới đoạn; ẩn/hiện có animation ---- */
 .rd .rd-vi{display:grid;grid-template-rows:1fr;padding:0;min-width:0;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1),opacity .3s ease}
 .rd .rd-vi-in{min-height:0;min-width:0;overflow:hidden}
-.rd .rd-vi .rd-vi-t{margin:8px 0 6px;padding:0 0 0 14px;border-left:2px solid var(--rd-line);border-radius:0;background:none;color:var(--rd-muted);box-shadow:none;animation:none;font-family:var(--rd-ui);font-size:calc((var(--fs,14) - 2) * var(--z,1) * .8px + 2px);line-height:1.7;max-width:660px;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .3s}
+.rd .rd-vi .rd-vi-t{margin:8px 0 6px;padding:0 0 0 14px;border-left:2px solid var(--rd-line);border-radius:0;background:none;color:var(--rd-muted);box-shadow:none;animation:none;font-family:var(--rd-ui);font-size:calc((var(--fs,16) - 4) * var(--z,1) * .8px + 4px);line-height:1.7;max-width:660px;transition:transform .4s cubic-bezier(.4,0,.2,1),opacity .3s}
 .rd .rd-vi .rd-vi-t::before{display:none}
 .rd.vi-off .rd-vi{grid-template-rows:0fr;opacity:0;pointer-events:none}
 .rd.vi-off .rd-vi .rd-vi-t{transform:translateY(-6px)}
@@ -2044,7 +2044,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v197</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v198</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2253,7 +2253,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v197</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v198</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -5191,7 +5191,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v197</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v198</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
