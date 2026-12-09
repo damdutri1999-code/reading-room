@@ -1374,8 +1374,10 @@ html.rd-ex-open .rd-tts{left:0;right:424px;transform:none;margin:0 auto;width:mi
 /* Guided stages */
 .rd.stg-pick .rd-bar,.rd.stg-pick .rd-tip,.rd.stg-pick .rd-text{display:none}
 .rd:not(.stg-pick) .rd-stgp{display:none}
-.rd.stg-sum .rd-stgp{display:none}
-.rd:not(.stg-sum) .rd-sum{display:none}
+.rd:not(.stg-pick) .rd-sum{display:none}
+.rd-sum+.rd-stgp{max-width:1180px;margin:26px 0 8px;padding-top:22px;border-top:1px solid var(--rd-line)}
+.rd-sum+.rd-stgp .rd-stgp-g{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.rd-sum+.rd-stgp .rd-stg-card{min-height:0}
 .rd-sum{max-width:1180px;margin:0 0 8px;animation:rdSumIn .45s ease both}
 @keyframes rdSumIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .rd-sum-h{margin:0 0 6px;font:700 22px/1.25 var(--rd-ui)}
@@ -2037,7 +2039,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v187</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v188</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2246,7 +2248,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v187</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v188</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -2724,9 +2726,10 @@ RD.mount = function(root, lesson, init, opts){
     function done(k){ var d=0; order.forEach(function(id){ if(stageOf(elicits[id])===k&&(st.answers[id]||'').trim()) d++; }); return d; }
     function recommend(){ var seq=[1,3,2,4]; for(var i=0;i<seq.length;i++){ var k=seq[i]; if(avail[k]&&(k===2||k===4||k===5?false:(cnt[k]?done(k)<cnt[k]:true))) return k; } return (avail[6]&&cnt[1]&&done(1)>=cnt[1])?6:1; }
     function dno(k){ return ORD.filter(function(x){ return avail[x]; }).indexOf(k)+1; }
+    var first=SUM.length>0; /* true = vừa mở bài: tóm tắt và các cách đọc nằm chung một màn */
     function drawPick(){
       var rec=recommend();
-      pick.innerHTML='<h2 class="rd-stgp-h">Học tiếp với bài này</h2><p class="rd-stgp-p">Bạn đã đọc xong lượt đầu. Chọn một cách học tiếp, hoặc quay lại đọc bài. Mỗi mục có lợi ích riêng, làm mục nào trước cũng được.</p><div class="rd-stgp-ac"><button type="button" class="rd-btn" data-go="read">‹ Quay lại bài đọc</button>'+(SUM.length?'<button type="button" class="rd-btn" data-go="sum">Xem lại tóm tắt</button>':'')+'</div><div class="rd-stgp-g">'+
+      pick.innerHTML=(first?'<h2 class="rd-stgp-h">Chọn cách đọc</h2><p class="rd-stgp-p">Đọc tóm tắt ở trên rồi chọn cách bạn muốn bắt đầu. Mỗi cách có lợi ích riêng, làm cách nào trước cũng được.</p>':'<h2 class="rd-stgp-h">Học tiếp với bài này</h2><p class="rd-stgp-p">Bạn đã đọc xong lượt đầu. Chọn một cách học tiếp, hoặc quay lại đọc bài. Mỗi mục có lợi ích riêng, làm mục nào trước cũng được.</p><div class="rd-stgp-ac"><button type="button" class="rd-btn" data-go="read">‹ Quay lại bài đọc</button></div>')+'<div class="rd-stgp-g">'+
       ORD.filter(function(k){ return avail[k]; }).map(function(k){
         var tot=cnt[k], dn=done(k), extra=(k===3&&EX)?(tot?' + ':'')+'Task '+EX.count+' câu':'';
         var meta=(tot?tot+' câu':'')+extra; if(k===6){ meta=art.querySelectorAll('.en').length+' từ tô đuôi âm · có giọng đọc'; } else if(k===5&&MM){ var nc=MM.branches.reduce(function(a,b){ return a+b.slots.length; },0); meta=MM.branches.length+' nhánh · '+nc+' thẻ ý'; } else if(!meta) meta='Từ vựng và bản dịch';
@@ -2739,17 +2742,16 @@ RD.mount = function(root, lesson, init, opts){
     var sumEl=null, SK='rd:sum:'+lesson.id, sumSt=[]; try{ sumSt=JSON.parse(localStorage.getItem(SK)||'[]')||[]; }catch(_){ sumSt=[]; }
     if(SUM.length){
       sumEl=h('section','rd-sum'); sumEl.setAttribute('aria-label','Tóm tắt bài đọc');
-      sumEl.innerHTML='<h2 class="rd-sum-h">Tóm tắt trước khi đọc</h2><p class="rd-sum-p">Lướt qua các ý chính của bài để biết mình sắp đọc gì. Ý nào bạn đã hiểu thì tick vào. Không tick cũng đọc được.</p><ul class="rd-sum-l">'+
+      sumEl.innerHTML='<h2 class="rd-sum-h">Tóm tắt bài đọc</h2><p class="rd-sum-p">Lướt qua các ý chính để biết mình sắp đọc gì. Ý nào bạn đã hiểu thì tick vào, không tick cũng đọc được.</p><ul class="rd-sum-l">'+
       SUM.map(function(x,i){ return '<li><label class="rd-sum-i"><input type="checkbox" data-i="'+i+'"'+(sumSt.indexOf(i)>=0?' checked':'')+'><span class="rd-sum-bx" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><span class="rd-sum-en">'+esc(x.en)+(x.para?'<span class="rd-sum-pr">Đoạn '+x.para+'</span>':'')+'</span>'+(x.vi?'<span class="rd-sum-vi">'+esc(x.vi)+'</span>':'')+'</span></label></li>'; }).join('')+
-      '</ul><div class="rd-sum-ft"><button type="button" class="rd-btn rd-btn-solid" data-go="read">Bắt đầu đọc ›</button><span class="c" aria-live="polite"></span></div>';
-      wrapEl.insertBefore(sumEl,art);
+      '</ul><div class="rd-sum-ft"><span class="c" aria-live="polite"></span></div>';
+      wrapEl.insertBefore(sumEl,pick);
       var sc=sumEl.querySelector('.c');
       var sumCount=function(){ var n=sumEl.querySelectorAll('input:checked').length; sc.textContent=n+'/'+SUM.length+' ý đã hiểu'; };
       sumCount();
       on(sumEl,'change',function(e){ var i=e.target.closest&&e.target.closest('input'); if(!i) return; var n=+i.getAttribute('data-i'), k=sumSt.indexOf(n); if(i.checked&&k<0) sumSt.push(n); if(!i.checked&&k>=0) sumSt.splice(k,1); try{ localStorage.setItem(SK,JSON.stringify(sumSt)); }catch(_){} sumCount(); });
     }
-    function showSum(){ R.classList.add('stg-pick','stg-sum'); window.scrollTo(0,0); }
-    on(wrapEl,'click',function(e){ var g=e.target.closest&&e.target.closest('[data-go]'); if(!g) return; var w=g.getAttribute('data-go'); R.classList.remove('stg-sum'); if(w==='read'&&avail[1]) setStage(1); else if(w==='sum') showSum(); });
+    on(wrapEl,'click',function(e){ var g=e.target.closest&&e.target.closest('[data-go]'); if(!g) return; if(g.getAttribute('data-go')==='read'&&avail[1]) setStage(1); });
     // vocabulary table + per-paragraph highlight buttons
     art.querySelectorAll('.rd-row').forEach(function(row){
       var b=row.querySelector('.rd-blk:not(.rd-nb)'); if(!b||b.tagName!=='P'||/\bps-/.test(b.className||'')) return;
@@ -3051,8 +3053,8 @@ RD.mount = function(root, lesson, init, opts){
       document.addEventListener('pointermove',mv,{passive:false}); document.addEventListener('pointerup',up); document.addEventListener('pointercancel',up);
     }
     function setStage(k){
-      STG.cur=k; try{ localStorage.setItem(STK,String(k)); }catch(_){}
-      R.classList.remove('stg-pick','stg-sum','nohl'); R.setAttribute('data-stage',k);
+      STG.cur=k; first=false; try{ localStorage.setItem(STK,String(k)); }catch(_){}
+      R.classList.remove('stg-pick','nohl'); R.setAttribute('data-stage',k);
       hbar.hidden=false; hbar.querySelector('.n').textContent=dno(k); hbar.querySelector('.nm').textContent=STGN[k]; hbar.querySelector('small').textContent=STGD[k];
       order.forEach(function(id){ var c=cards[id]; if(!c) return; var off=stageOf(elicits[id])!==k; c.el.classList.toggle('stg-off',off); c.anchors.forEach(function(an){ an.classList.toggle('stg-off',off); }); if(off){ c.el.classList.remove('open'); anchors_off(id); } });
       art.querySelectorAll('.rd-row').forEach(function(row){ rowSpan(row); row.classList.remove('hlon'); row.classList.remove('gston'); row.classList.remove('rolon'); var rb2=row.querySelector('.rd-rolb'); if(rb2){ rb2.setAttribute('aria-pressed','false'); rb2.textContent='Xem vai trò của đoạn'; } var gb=row.querySelector('.rd-gstb'); if(gb){ gb.setAttribute('aria-pressed','false'); gb.textContent='Xem ý chính'; } [].forEach.call(row.querySelectorAll('.rd-hlp'),function(y){ y.setAttribute('aria-pressed','false'); }); var v=row.querySelector('.rd-voc'); if(v) v.hidden=true; var vb=row.querySelector('.rd-vocb'); if(vb) vb.setAttribute('aria-expanded','false'); });
@@ -3069,12 +3071,12 @@ RD.mount = function(root, lesson, init, opts){
       if(k===3&&EX){ var eb=$('.rd-exam-btn'); if(eb) setTimeout(function(){ eb.click(); },0); }
     }
     function anchors_off(id){ var c=cards[id]; if(!c) return; c.anchors.forEach(function(a){ a.classList.remove('hot'); }); }
-    function backToPick(){ if(tbtn&&R.classList.contains('tts-on')) tbtn.click(); cohClose(); drawCoh(true); var rb=$('.rd-mode-read'); if(rb&&R.classList.contains('qopen')) rb.click(); STG.cur=0; R.removeAttribute('data-stage'); R.classList.add('stg-pick'); hbar.hidden=true; cohlg.hidden=true; if(ppBox) ppBox.hidden=true; if(mmBox) mmBox.hidden=true; if(mmPan) mmPan.hidden=true; R.classList.remove('mm-read','mm-on'); document.documentElement.classList.remove('rd-dr-open','rd-ex-open'); drawPick(); window.scrollTo(0,0); }
+    function backToPick(){ if(tbtn&&R.classList.contains('tts-on')) tbtn.click(); cohClose(); drawCoh(true); var rb=$('.rd-mode-read'); if(rb&&R.classList.contains('qopen')) rb.click(); STG.cur=0; first=false; R.removeAttribute('data-stage'); R.classList.add('stg-pick'); hbar.hidden=true; cohlg.hidden=true; if(ppBox) ppBox.hidden=true; if(mmBox) mmBox.hidden=true; if(mmPan) mmPan.hidden=true; R.classList.remove('mm-read','mm-on'); document.documentElement.classList.remove('rd-dr-open','rd-ex-open'); drawPick(); window.scrollTo(0,0); }
     on(art,'click',function(e){ var en=e.target.closest&&e.target.closest('.en'); if(!en||STG.cur!==6) return; var t=en.getAttribute('data-t'); if(t) toast('Âm đuôi “'+en.textContent+'”: '+t); });
     on(pick,'click',function(e){ var x=e.target.closest('.rd-stg-card'); if(x) setStage(+x.getAttribute('data-s')); });
     on(hbar.querySelector('.rd-stg-out'),'click',backToPick);
-    /* Mở bài: có tóm tắt thì hiện tóm tắt; không thì vào đọc ngay (bỏ màn chọn bắt buộc) */
-    if(sumEl) showSum(); else if(avail[1]) setStage(1);
+    /* Mở bài: có tóm tắt thì hiện tóm tắt kèm các cách đọc để chọn; không có tóm tắt thì vào đọc ngay (giai đoạn 1) */
+    if(!sumEl&&avail[1]) setStage(1);
   })(); }
 
   // Saving
@@ -5184,7 +5186,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v187</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v188</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
