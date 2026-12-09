@@ -1396,7 +1396,7 @@ html.rd-ex-open .rd-tts{left:0;right:424px;transform:none;margin:0 auto;width:mi
 .rd-sum-i input:focus-visible~.rd-sum-bx{outline:2px solid var(--rd-accent);outline-offset:2px}
 .rd-sum-en{display:block;font:600 18px/1.5 var(--rd-read);color:var(--rd-ink)}
 .rd-sum-vi{display:block;margin-top:5px;font:400 13px/1.5 var(--rd-ui);color:color-mix(in srgb,var(--rd-accent) 85%,var(--rd-ink))}
-.rd-sum-pr{display:inline-block;margin-left:8px;font:600 11px/1 var(--rd-ui);color:var(--rd-muted);letter-spacing:.02em}
+.rd-sum-pr{display:inline-block;margin:0 10px 0 0;padding:4px 10px;border-radius:999px;background:var(--rd-accent);color:var(--rd-paper);font:700 12px/1.2 var(--rd-ui);letter-spacing:.03em;text-transform:uppercase;vertical-align:2px}
 .rd-sum-ft{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-top:18px}
 .rd-sum-ft .c{font:500 13px/1.4 var(--rd-ui);color:var(--rd-muted)}
 .rd-sum-ft .rd-btn{padding:11px 18px;font-size:14px}
@@ -2043,7 +2043,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v193</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v194</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2252,7 +2252,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v193</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v194</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -2747,7 +2747,7 @@ RD.mount = function(root, lesson, init, opts){
     if(SUM.length){
       sumEl=h('section','rd-sum'); sumEl.setAttribute('aria-label','Tóm tắt bài đọc');
       sumEl.innerHTML='<h2 class="rd-sum-h">Tóm tắt bài đọc</h2><ul class="rd-sum-l">'+
-      SUM.map(function(x,i){ return '<li><label class="rd-sum-i"><input type="checkbox" data-i="'+i+'"'+(sumSt.indexOf(i)>=0?' checked':'')+'><span class="rd-sum-bx" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><span class="rd-sum-en">'+esc(x.en)+(x.para?'<span class="rd-sum-pr">Đoạn '+x.para+'</span>':'')+'</span>'+(x.vi?'<span class="rd-sum-vi">'+esc(x.vi)+'</span>':'')+'</span></label></li>'; }).join('')+
+      SUM.map(function(x,i){ return '<li><label class="rd-sum-i"><input type="checkbox" data-i="'+i+'"'+(sumSt.indexOf(i)>=0?' checked':'')+'><span class="rd-sum-bx" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><span class="rd-sum-en">'+(x.para?'<span class="rd-sum-pr">Đoạn '+x.para+'</span>':'')+esc(x.en)+'</span>'+(x.vi?'<span class="rd-sum-vi">'+esc(x.vi)+'</span>':'')+'</span></label></li>'; }).join('')+
       '</ul><div class="rd-sum-ft"><span class="c" aria-live="polite"></span></div>';
       wrapEl.insertBefore(sumEl,pick);
       var sc=sumEl.querySelector('.c');
@@ -5190,7 +5190,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v193</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v194</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
