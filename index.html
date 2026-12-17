@@ -2113,7 +2113,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="rr-bd rr-skybg st-bd"></div><div class="rr-bd rr-stars st-bd"></div><div class="rr-bd rr-spot st-bd"></div><div class="rr-bd rr-paper st-bd"></div>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v202</small></span></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-t"><b>Reading Lesson Studio</b><small class="brand-v">v203</small></span></div>
   <nav class="seg" role="tablist" aria-label="Chế độ">
     <button type="button" role="tab" aria-selected="true" data-mode="edit"><i data-i="pen"></i><span>Soạn bài</span></button>
     <button type="button" role="tab" aria-selected="false" data-mode="preview"><i data-i="eye"></i><span>Xem như học viên</span></button>
@@ -2322,7 +2322,7 @@ html.rr-fs-on{overflow:hidden}
 
 <div class="modal" id="pkg" hidden>
   <div class="msheet" role="dialog" aria-modal="true" aria-labelledby="pkg-h" style="max-width:680px">
-    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v202</span></p></div></div>
+    <div class="mh"><span class="ic"><i data-i="check"></i></span><div><h2 id="pkg-h">Kiểm tra gói nạp bài</h2><p>Bài cần gì cho từng giai đoạn đọc. Chỉ là nhắc, không chặn việc lưu hay đăng bài. <span style="opacity:.6">Phiên bản web v203</span></p></div></div>
     <div id="pkg-body" class="pkg-body"></div>
     <div class="mrow"><span class="sp"></span><button type="button" class="btn solid" id="pkg-close">Xong</button></div>
   </div>
@@ -2850,8 +2850,10 @@ RD.mount = function(root, lesson, init, opts){
         vs.sort(function(a,b){ return sc(b)-sc(a); }); return vs[0]||null; }
       function say(txt,cb){ var my=++sayId, fin=false, to; function end(){ if(fin||my!==sayId) return; fin=true; clearTimeout(to); if(cb) cb(); }
         if(!TT){ to=setTimeout(end,900); return; }
-        try{ SP.cancel(); }catch(_){}
-        setTimeout(function(){ if(my!==sayId) return; try{ var u=new SpeechSynthesisUtterance(txt), vo=voice(); u.lang='en-US'; if(vo){ u.voice=vo; u.lang=vo.lang; } u.rate=.85; u.onend=end; u.onerror=end; SP.speak(u); to=setTimeout(end,2500+txt.length*170); }catch(_){ end(); } },40); }
+        function go(){ if(my!==sayId) return; try{ var u=new SpeechSynthesisUtterance(txt), vo=voice(); u.lang='en-US'; if(vo){ u.voice=vo; u.lang=vo.lang; } u.rate=.85; u.onend=end; u.onerror=end; SP.speak(u); to=setTimeout(end,2500+txt.length*170); }catch(_){ end(); } }
+        /* đọc NGAY trong lúc đang xử lý thao tác của học viên (trình duyệt chỉ cho phát tiếng trong thao tác đó); chỉ chờ chút khi phải ngắt tiếng cũ */
+        var busy=false; try{ busy=!!(SP.speaking||SP.pending); if(busy) SP.cancel(); }catch(_){}
+        if(busy) setTimeout(go,60); else go(); }
       function stopAll(){ loopStop=true; clearTimeout(loopT); sayId++; try{ if(TT) SP.cancel(); }catch(_){} }
       /* ----- tiện ích ----- */
       function norm(s,keep){ s=String(s||'').replace(/[\u2018\u2019\u02bc]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').replace(/^ /,''); return keep?s:s.toLowerCase(); }
@@ -2886,7 +2888,7 @@ RD.mount = function(root, lesson, init, opts){
         inp.focus({preventScroll:true});
         inp.addEventListener('input',function(){ if(fin) return;
           if(core(inp.value)===tl){ fin=true; inp.readOnly=true; for(var k=0;k<sp.length;k++) sp[k].className='ok'; card.classList.add('vg-ok'); SFX.ok(); burst(card);
-            card.querySelector('.vg-show').innerHTML=rev(it); setTimeout(function(){ say(it.en); },260); var nb=card.querySelector('.vg-next'); nb.hidden=false; nb.focus({preventScroll:true}); return; }
+            card.querySelector('.vg-show').innerHTML=rev(it); say(it.en); var nb=card.querySelector('.vg-next'); nb.hidden=false; nb.focus({preventScroll:true}); return; }
           var v=norm(inp.value), bad=-1; for(var k=0;k<sp.length;k++){ var c=v.charAt(k); sp[k].className=k<v.length?(c===tl.charAt(k)?'ok':'bad'):''; if(k<v.length&&c!==tl.charAt(k)&&bad<0) bad=k; }
           if(v.length>tl.length&&bad<0) bad=tl.length;
           if(bad>=0&&!hadBad){ it.miss++; SFX.bad(); shake(inp.parentNode); } hadBad=bad>=0; });
@@ -2909,7 +2911,7 @@ RD.mount = function(root, lesson, init, opts){
           var side=t.getAttribute('data-side'), i=+t.getAttribute('data-i');
           if(!sel||sel.side===side){ if(sel) sel.el.classList.remove('on'); sel={side:side,i:i,el:t}; t.classList.add('on'); return; }
           var a=sel; sel=null; a.el.classList.remove('on');
-          if(a.i===i){ var it=items[i]; [a.el,t].forEach(function(x){ x.classList.add('vg-d'); }); SFX.ok(); burst(t,14); setTimeout(function(){ say(it.en); },230); matched++; if(matched===items.length) setTimeout(function(){ round(r+1); },1300); }
+          if(a.i===i){ var it=items[i]; [a.el,t].forEach(function(x){ x.classList.add('vg-d'); }); SFX.ok(); burst(t,14); say(it.en); matched++; if(matched===items.length) setTimeout(function(){ round(r+1); },1300); }
           else{ var itL=items[side==='l'?i:a.i]; itL.miss++; SFX.bad(); shake(a.el); shake(t); }
         });
       }
@@ -2923,7 +2925,7 @@ RD.mount = function(root, lesson, init, opts){
         var card=body().firstChild, inp=card.querySelector('input'), hn=card.querySelector('.vg-hint'), sk=card.querySelector('.vg-skip'), spk=card.querySelector('.vg-spk');
         function upd(){ var lv=loops>=12?3:(loops>=6?2:1); hn.textContent=hint(it.en,lv); if(loops>=8) sk.hidden=false; }
         upd();
-        function win(){ if(fin) return; fin=true; loopStop=true; clearTimeout(loopT); inp.readOnly=true; spk.classList.remove('pulse'); card.classList.add('vg-ok'); SFX.ok(); burst(card); card.querySelector('.vg-show').innerHTML=rev(it); hn.textContent=''; setTimeout(function(){ say(it.en); },260); var nb=card.querySelector('.vg-next'); nb.hidden=false; sk.hidden=true; card.querySelector('.vg-chk').hidden=true; nb.focus({preventScroll:true}); }
+        function win(){ if(fin) return; fin=true; loopStop=true; clearTimeout(loopT); inp.readOnly=true; spk.classList.remove('pulse'); card.classList.add('vg-ok'); SFX.ok(); burst(card); card.querySelector('.vg-show').innerHTML=rev(it); hn.textContent=''; say(it.en); var nb=card.querySelector('.vg-next'); nb.hidden=false; sk.hidden=true; card.querySelector('.vg-chk').hidden=true; nb.focus({preventScroll:true}); }
         function check(){ if(fin) return; if(core(inp.value)===tl) return win(); if(!inp.value.trim()) return; tries++; it.miss++; SFX.bad(); shake(inp.parentNode); }
         S.cur=it; S.next=function(){ s3(i+1); }; S.check=check;
         S.skip=function(){ if(fin) return; fin=true; loopStop=true; clearTimeout(loopT); it.miss++; inp.readOnly=true; spk.classList.remove('pulse'); card.classList.add('vg-no'); hn.textContent=''; card.querySelector('.vg-show').innerHTML=rev(it,true); say(it.en); sk.hidden=true; card.querySelector('.vg-chk').hidden=true; if(!S.re[it.en]){ S.re[it.en]=1; S.q.push(it); } var nb=card.querySelector('.vg-next'); nb.hidden=false; nb.focus({preventScroll:true}); };
@@ -2940,7 +2942,7 @@ RD.mount = function(root, lesson, init, opts){
         var bad=VG.filter(function(x){ return x.miss>0; }).sort(function(a,b){ return b.miss-a.miss; });
         vgEl.innerHTML='<div class="vg-top"><button type="button" class="rd-btn vg-x" data-a="exit">‹ Thoát</button><div class="vg-ttl"><b>Hoàn thành học từ vựng</b></div><span></span></div><div class="vg-prog"><i style="width:100%"></i></div><div class="vg-body"><div class="vg-card vg-fin"><div class="vg-big">Bạn đã học xong '+VG.length+' cụm từ</div>'+(bad.length?'<div class="vg-lab">Các cụm cần chú ý khi đọc bài</div><ul class="vg-bl">'+bad.slice(0,8).map(function(x){ return '<li><b>'+esc(x.en)+'</b><span>'+esc(x.vi)+'</span></li>'; }).join('')+'</ul>':'<div class="vg-lab">Bạn làm đúng gần như tất cả. Rất tốt.</div>')+'<div class="vg-fa"><button type="button" class="rd-btn vg-primary" data-a="read">Vào bài đọc ›</button><button type="button" class="rd-btn" data-a="start">Học lại</button></div></div></div>';
         var c=vgEl.querySelector('.vg-fin'); SFX.done(); burst(c,44); setTimeout(function(){ burst(c,30); },260); window.scrollTo(0,0); }
-      function start(){ VG.forEach(function(x){ x.miss=0; }); ac(); try{ if(TT){ var u=new SpeechSynthesisUtterance(' '); u.volume=0; SP.speak(u); } }catch(_){} s1(0); }
+      function start(){ VG.forEach(function(x){ x.miss=0; }); ac(); s1(0); }
       on(vgEl,'click',function(e){ var b=e.target.closest&&e.target.closest('[data-a]'); if(!b) return; var a=b.getAttribute('data-a');
         if(a==='start') start();
         else if(a==='read') toRead();
@@ -5388,7 +5390,7 @@ RR.init=function(opts){
     return '<section class="rr-view rr-home rr-gut"><div class="rr-hc"><div><span class="rr-kick">'+esc(A.klass)+'</span><h1>'+esc(A.name)+'</h1><p class="sub">'+esc(A.tagline)+'</p>'+meta()+'<div style="margin-top:22px">'+roles()+'</div>'+useHtml()+statsHtml()+'</div><div class="rr-sky"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20 L74 42 L36 78 L28 20" vector-effect="non-scaling-stroke"/></svg>'+TP.map(function(t,i){ return '<div class="rr-stk rr-n'+(i+1)+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;--r:'+['-3deg','2.5deg','-1.5deg'][i]+';--d:'+(700+i*260)+'ms;--t:'+(3+i)+'s"><small>Mẹo '+(i+1)+'</small>'+esc(t)+'</div>'; }).join('')+'</div></div></section>';
   }
   var LOGO='<svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect x="9" y="7" width="40" height="50" rx="5" fill="var(--rr-bg)" stroke="currentColor" stroke-width="3.4"/><path d="M38 7h8v20l-4-3.2-4 3.2z" fill="#ef7a62" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 34H32" stroke="#f5c84b" stroke-width="6" stroke-linecap="round"/><path d="M16 43H30" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><path d="M16 50H34" stroke="#aab3cf" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(40 14) rotate(32 8 12)"><rect x="3" y="0" width="11" height="21" rx="3" fill="#3fb56a" stroke="currentColor" stroke-width="2.6"/><path d="M4.5 21h8l-1.6 6.5H6z" fill="currentColor"/></g></svg>';
-  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v202</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
+  function header(title,extra,back,backLabel){ var lg=opts.logoHome?'<a class="rr-logo" href="'+esc(opts.logoHome)+'" aria-label="Về trang chủ">'+LOGO+'<span class="rr-lt"><b>Reading Room</b><small class="rr-ver">v203</small></span></a>':''; var bk=(opts.logoHome&&(back||'home')==='home')?'':'<button type="button" class="rr-lbtn" data-go="'+(back||'home')+'">'+IC.back+esc(backLabel||'Trang chủ')+'</button>'; return '<header class="rr-vh rr-gut">'+lg+bk+'<h2>'+esc(title)+'</h2>'+(extra||'')+'</header>'; }
   var DDC='<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ddHtml(k,name,items,attr,cur){ var on=cur!=='all', lab=on?(items.filter(function(x){ return x[0]===cur; })[0]||[0,name])[1]:name;
     return '<span class="rr-dd" data-dd="'+k+'"><button type="button" class="rr-ddb'+(on?' on':'')+'" data-ddb="'+k+'" aria-haspopup="true" aria-expanded="false"><span class="l">'+lab+'</span>'+DDC+'</button><div class="rr-ddm" role="group" aria-label="'+name+'" hidden>'+items.map(function(x){ return '<button type="button" data-'+attr+'="'+esc(x[0])+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></span>'; }
