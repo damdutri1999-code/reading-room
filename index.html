@@ -2808,7 +2808,7 @@ RD.mount = function(root, lesson, init, opts){
       function diff(en){ var n=0; wd(en).forEach(function(w){ if(!BW[w]&&!BW[w.replace(/(ing|ed|es|s|ly)$/,'')]) n++; }); return n; }
       function rank(x){ var w=wd(x.en), d=diff(x.en), s=3*d; if(w.length>=2) s+=3; if(w.length>=3) s+=1; if(x.en.length>=9) s+=1; if(x.col) s+=1; if(x.ex) s+=1; if(FW[w[0]]) s-=5; if(FW[w[w.length-1]]) s-=2; return s; }
       if(VG.length<=4) return;
-      var keep=VG.filter(function(x){ var w=wd(x.en), d=diff(x.en); if(!d) return false; if(w.length===1) return x.en.length>=6; return true; });
+      var keep=VG.filter(function(x){ var w=wd(x.en), d=diff(x.en); if(!d) return false; return true; });
       if(keep.length<4) keep=VG.slice().sort(function(a,b){ return rank(b)-rank(a); }).slice(0,Math.min(VG.length,6));
       var CAP=14; if(keep.length>CAP){ keep=keep.slice().sort(function(a,b){ return rank(b)-rank(a)||a.p-b.p; }).slice(0,CAP); }
       keep.sort(function(a,b){ return VG.indexOf(a)-VG.indexOf(b); });
